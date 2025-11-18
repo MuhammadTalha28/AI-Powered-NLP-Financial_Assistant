@@ -1,0 +1,126 @@
+/* Global styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+}
+
+/* Chat container */
+.chat-container {
+  max-width: 600px;
+  margin: 50px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading style */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+/* Chat box container */
+.chat-box {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Message bubble styles */
+.message {
+  margin: 5px 0;
+  padding: 12px 18px;
+  border-radius: 20px;
+  max-width: 80%;
+  word-wrap: break-word;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+/* User message style */
+.message.user {
+  background-color: #d1e7dd;
+  align-self: flex-end;
+  text-align: right;
+  margin-left: auto;
+  border-radius: 20px 20px 0 20px; /* Rounded corners for user bubble */
+  color: #333;
+}
+
+/* Bot message style */
+.message.bot {
+  background-color: #e2e3e5;
+  align-self: flex-start;
+  margin-right: auto;
+  border-radius: 20px 20px 20px 0; /* Rounded corners for bot bubble */
+  color: #333;
+}
+
+/* Typing indicator */
+.message.bot.typing {
+  background-color: #f8f9fa;
+  color: #555;
+  font-style: italic;
+  text-align: center;
+  padding: 10px;
+  border-radius: 20px;
+}
+
+/* Input area */
+.input-area {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Input field */
+.input-area input {
+  flex-grow: 1;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-area input:focus {
+  border-color: #007bff;
+}
+
+/* Send button */
+.input-area button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.input-area button:hover {
+  background-color: #0056b3;
+}
+
+.input-area button:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Add smooth scrolling */
+.chat-box {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,574 @@
+{
+  "qa_pairs": {
+    "What is a pip?": "A pip is the smallest price movement in forex trading, typically 0.0001 for most currency pairs.",
+    "Explain leverage": "Leverage allows you to control a large position with a small amount of capital. For example, 100:1 leverage means $1,000 can control $100,000.",
+    "How do I debug an EA that's not working as expected?": "Use MetaEditor's debugger, check the Experts/Journal tabs for errors, and add Print() statements in the EA code to trace logic flow.",
+    "What broker regulations ensure safety for automated trading?": "Look for brokers regulated by the FCA (UK), ASIC (Australia), CySEC (Cyprus), or NFA (USA). These enforce capital adequacy and client fund segregation.",
+    "Why does my EA show 'slippage' in live trading?": "Slippage occurs due to market volatility or slow broker execution. Test on a VPS, use limit orders, or choose an ECN broker with faster execution.",
+    "Which brokers offer the best conditions for scalping EAs?": "ECN brokers like IC Markets, Pepperstone, and FP Markets offer low spreads, no dealing desk intervention, and fast order execution.",
+    "How do I handle swap rates in a long-term EA strategy?": "Avoid holding trades overnight with high negative swaps, or select brokers with swap-free (Islamic) accounts if compatible with your strategy.",
+    "Can I run an EA on a broker with high latency?": "Not recommended. High latency causes delayed executions. Use a VPS near your broker's server or switch to a broker with better infrastructure.",
+    "What's the risk of using unregulated brokers with EAs?": "Unregulated brokers may manipulate spreads, reject withdrawals, or lack fund protection. Always verify regulatory status on official websites.",
+    "How do I optimize an EA for multiple currency pairs?": "Use MT5's multi-currency tester (via third-party tools) or run separate instances with pair-specific parameters.",
+    "Why are backtest results different from live EA performance?": "Backtests use historical data and assume perfect execution. Live trading faces slippage, spread changes, and liquidity gaps.",
+    "What's the advantage of ECN brokers for grid EAs?": "ECN brokers provide direct market access, tighter spreads during volatility, and no conflict of interest for high-frequency grid strategies.",
+    "How do I verify a broker's regulatory license?": "Check the regulator's official website (e.g., FCA Register, ASIC Connect) using the broker's license number, usually listed in their footer.",
+    "Can I automate risk-reward ratios dynamically in an EA?": "Yes. Code your EA to adjust stop-loss and take-profit levels based on volatility (e.g., ATR) or account balance changes.",
+    "Which brokers offer free VPS for running EAs?": "Brokers like FXPro, Tickmill, and RoboForex provide free VPS if your account meets minimum deposit or trading volume requirements.",
+    "How do I prevent my EA from over-trading?": "Add filters like time constraints, trade limits per day, or volatility thresholds (e.g., pause trading if Average True Range < X pips).",
+    "What's the impact of spreads on martingale EAs?": "Widening spreads during news or off-hours can prematurely trigger martingale recovery trades, increasing risk. Use brokers with stable spreads.",
+    "What is MQL5?": "MQL5 is a programming language used to develop trading robots (Expert Advisors), indicators, scripts, and more on the MetaTrader 5 platform.",
+    "What is an Expert Advisor (EA)?": "An EA is an automated trading system coded in MQL5 that can execute trades on your behalf based on predefined rules.",
+    "Can EAs work while I'm offline?": "No, unless you are using a VPS (Virtual Private Server) which allows the EA to run 24/7.",
+    "Is MetaTrader 5 better than MetaTrader 4?": "Yes, MT5 offers multi-threading, faster execution, more indicators, and better strategy testing tools.",
+    "What do I need to start using an EA?": "You need MetaTrader 5 installed, an account with a broker, and the EA file (.ex5 or .mq5).",
+    "How do I install an EA on MetaTrader 5?": "Place the EA file in the 'Experts' folder under the MQL5 directory and restart the platform.",
+    "Can I use one EA on multiple charts?": "Yes, but it's recommended to use a unique magic number for each instance.",
+    "What is a magic number in EAs?": "It's a unique identifier that helps the EA manage trades it opened.",
+    "How do I backtest an EA?": "Open the Strategy Tester in MT5, select your EA, configure the parameters, and run the test.",
+    "Can I modify an EA?": "Yes, if you have the .mq5 source code, you can edit it in MetaEditor.",
+    "Do EAs guarantee profits?": "No. EAs follow rules, but market conditions vary. Risk management is crucial.",
+    "What's a good drawdown limit for an EA?": "Below 20% is considered safe for most trading strategies.",
+    "Can I set a daily loss limit in my EA?": "Yes, most custom EAs allow this through risk management settings.",
+    "How do I choose a timeframe for my EA?": "It depends on your strategy. Scalping works on M1/M5, while swing trading fits H1/D1.",
+    "What is a hedging EA?": "It opens buy and sell trades simultaneously to limit risk.",
+    "What is grid trading in EAs?": "It places orders at fixed intervals above and below the price without stop loss.",
+    "What is a martingale EA?": "It doubles the lot size after a loss, aiming to recover previous losses and gain profit.",
+    "Is martingale safe to use?": "It can be risky without strict controls and a large capital buffer.",
+    "How do I avoid over-optimization in strategy testing?": "Test across multiple symbols and timeframes, and use out-of-sample data.",
+    "Can I run multiple EAs at the same time?": "Yes, as long as they use different magic numbers and manage trades independently.",
+    "Why isn't my EA placing trades?": "Check auto trading is enabled, the EA is attached to the chart, and inputs are correct.",
+    "How do I check EA logs?": "Go to the 'Experts' and 'Journal' tabs in the terminal window.",
+    "My EA opens too many trades, what should I do?": "Check your EA's trade frequency settings or add filters like RSI/volume.",
+    "How do I stop an EA?": "Detach it from the chart or disable auto trading.",
+    "Can I test an EA on a demo account?": "Yes, it's strongly recommended before using it live.",
+    "What is EA optimization?": "It's the process of testing different parameter values to find the best-performing settings.",
+    "How long should I optimize an EA?": "It depends on the complexity. A thorough optimization might take hours or days.",
+    "What is forward testing?": "It involves running an EA with optimized parameters on future, untouched data.",
+    "Can I change EA parameters while it's running?": "Yes, but it's best to stop the EA, adjust, then restart.",
+    "How do I set a trailing stop in an EA?": "Use the trailing stop input or add logic in the code to trail price by X pips.",
+    "What is a good risk-reward ratio for EAs?": "1:2 or higher is considered good for sustainable growth.",
+    "Can an EA trade news?": "Yes, some are designed to react to news, but latency and slippage can impact results.",
+    "Can I restrict an EA to trade only during London or NY session?": "Yes, most advanced EAs have time filters.",
+    "How do I use indicators in my EA?": "You can call built-in indicators via iCustom or iRSI, iMACD, etc., in the code.",
+    "Can I get alerts from my EA?": "Yes, EAs can send email, push, or sound alerts.",
+    "Is MQL5 Market safe for buying EAs?": "Yes, it's the official marketplace, but check reviews and test before going live.",
+    "What's the difference between a compiled and source EA file?": "Compiled: .ex5 (can't be edited), Source: .mq5 (editable in MetaEditor).",
+    "Can I rent an EA on MQL5.com?": "Yes, many EAs are available for monthly or yearly rent.",
+    "What is VPS in MT5?": "A virtual server that hosts your MT5 terminal for uninterrupted EA execution.",
+    "Can I copy trades using EAs?": "Yes, some EAs are built for trade mirroring or copier services.",
+    "What is the maximum lot size in MT5?": "Depends on your broker, but commonly 100 lots. Split if needed.",
+    "Can I use EAs on mobile?": "No, EAs only run on desktop versions of MetaTrader.",
+    "Can I develop my own EA if I don't know coding?": "Yes, use visual builders or hire a freelancer on MQL5.com.",
+    "What's the cost to develop a custom EA?": "Typically between $50 and $500 depending on complexity.",
+    "Can EAs use machine learning?": "Yes, but it requires external Python integration or complex MQL5 coding.",
+    "What brokers support algorithmic trading without restrictions?": "Brokers like IC Markets, Pepperstone, and XM allow algorithmic trading with no requotes, low latency, and API access.",
+    "How do I compare spreads between brokers for my scalping EA?": "Use tools like Myfxbook to test demo accounts during peak hours (London/NY sessions).",
+    "Which brokers offer the lowest commission for high-volume EA trading?": "ECN brokers like IC Markets (Raw Spread) or TickMill charge $3-$3.5 per lot.",
+    "How do I integrate a machine learning model into my EA?": "Use DLLs to connect Python (TensorFlow) with MQL5 via Import directive.",
+    "Can an EA execute trades based on Twitter sentiment?": "Yes, using Twitter API v2 or third-party sentiment analysis tools via WebRequest.",
+    "How do I handle partial order fills in a grid EA?": "Track filled lots with OrderSelect() and modify remaining orders with OrderModify().",
+    "Why does MT5 crash when I run multiple EAs?": "CPU/RAM overload. Use lightweight EAs or upgrade to a VPS with 4+ cores and 8GB RAM.",
+    "How do I fix 'Off Quotes' errors in my EA?": "Enable 'Maximum Bars in Chart' (1M+), ensure stable internet/VPS, and add retry logic.",
+    "Why does my EA work on demo but not live?": "Demo accounts have perfect liquidity. Check live slippage and broker execution rules.",
+    "What's the difference between MT4 and MT5?": "MT5 supports more order types, 38 indicators (vs 30), partial fills, and economic calendar.",
+    "Can I convert an MT4 EA to MT5?": "Not directly. MQL4 and MQL5 syntax differs significantly (especially OrderSend()).",
+    "What's the fastest way to learn MQL5?": "Start with MetaEditor's built-in examples (MQL5\\Experts\\Examples).",
+    "Which brokers offer the tightest spreads for gold trading?": "ECN brokers like Pepperstone (Raw) offer 0.1-0.3 pip spreads on XAUUSD.",
+    "How do I verify if a broker is truly ECN?": "Check for: 1) Tier-1 liquidity providers, 2) Depth of Market visibility, 3) STP filings.",
+    "What's the minimum latency I should expect from a broker?": "Under 50ms for brokers with NYC/London servers (ping their server IP from MT5 Journal).",
+    "How do I make my EA trade only during specific hours?": "Use TimeCurrent() with session times (e.g., if(Hour() >= 8 && Hour() < 17) for London).",
+    "What's the best way to store EA settings between restarts?": "GlobalVariableSet() or FileOpen()/FileWrite(). For complex data, use SQLite via DLL.",
+    "How can I backtest an EA faster?": "1) Use 1-minute OHLC data, 2) Reduce optimization parameters, 3) Disable visual mode, 4) Use SSD VPS.",
+    "How much should I risk per trade with an EA?": "Never risk more than 1-2% of balance: (AccountBalance * Risk%) / (StopLossPips * PipValue).",
+    "What's the safest way to test a new EA?": "1) 99% modeling backtest, 2) 2-4 week demo forward test, 3) Live with 0.1% risk for 1 month.",
+    "Why does my EA freeze MT5?": "1) Infinite loops without Sleep(100), 2) Heavy OnTick() calcs, 3) Memory leaks (use Debug > Profile).",
+    "How do I fix 'not enough money' errors?": "1) Check OrderCalcMargin(), 2) Verify min lot size, 3) Ensure FreeMargin covers all positions.",
+    "What optimization method works best for EAs?": "Genetic algorithms (MT5 built-in) for exploration, then walk-forward validation.",
+    "How many passes should I run in optimization?": "10,000+ for genetic algorithms. For grid: 5 steps/param = 5^n passes.",
+    "What's the best EA strategy for low volatility?": "Mean-reversion (Bollinger + RSI). Avoid trend-following in ranging markets.",
+    "How do I code a news-filter for my EA?": "Use Forex Factory RSS to avoid 15min before/after high-impact news (red events).",
+    "Can MT5 run Python scripts?": "Not natively. Requires: 1) Python DLLs via Import, or 2) Socket communication.",
+    "What's the maximum number of charts MT5 can handle?": "Technically unlimited, but 100+ charts need 16GB+ RAM and multi-core CPU.",
+    "How do I install the trading bot on MT4?": "1. Download the .ex4 file from our platform 2. Open MT4 > File > Open Data Folder 3. Copy file to MQL4/Experts 4. Restart MT4 5. Drag bot from Navigator to chart",
+    "What are the system requirements for the bot?": "Requires MetaTrader 4/5 or cTrader, Windows 8+/macOS 10.14+, 4GB RAM minimum, and stable internet connection. VPS recommended for 24/7 operation.",
+    "How to connect the bot to my broker account?": "1. Enable 'Allow DLL Imports' and 'AutoTrading' in platform settings 2. Use dedicated API keys with limited permissions 3. Always test connection in demo mode first",
+    "Why isn't my bot appearing in MT4?": "Check file location (Experts folder), enable 'Allow DLL imports', verify file isn't in 'Read Only' state, and ensure correct MT4 build (Build 600+ required).",
+    "What's the optimal risk percentage per trade?": "We recommend 1-2% risk per trade. Adjust in bot settings: Lot Size = (Account Balance * Risk%) / (Stop Loss Pips * Pip Value)",
+    "How to set stop-loss/take-profit ratios?": "Ideal ratio is 1:2 or higher. Configure in 'Risk Management' tab: Stop Loss = 20-50 pips, Take Profit = 2x SL. Consider volatility of currency pair.",
+    "Can I customize trading strategies?": "Yes! Modify parameters in Strategy Tester: Adjust RSI thresholds (30/70 default), MACD settings (12,26,9), and Bollinger Band periods (20,2). Backtest first!",
+    "Which brokers are fully compatible?": "Top verified brokers: IC Markets, Pepperstone, FP Markets. Ensure they support: 1. MetaTrader Bridge 2. Fast execution (<500ms) 3. No EA restrictions",
+    "How to check if my broker allows EAs?": "1. Test demo account 2. Check broker's FAQ for 'Expert Advisors' policy 3. Look for MT4/5 'ECN' or 'Raw Spread' accounts 4. Contact support directly",
+    "Why am I getting 'Invalid Account' errors?": "Common causes: 1. Broker blocks EAs 2. Account type mismatch (ECN vs Standard) 3. Need VPN for restricted regions 4. Pending verification",
+     "What's the maximum drawdown to expect?": "Our bots average 15-25% max drawdown. Never risk more than 5% of capital. Use Equity Protection: Stop trading at 20% daily loss.",
+    "How to protect against margin calls?": "1. Maintain 1:100 leverage max 2. Keep 50%+ free margin 3. Enable Margin Watch (set to 80% in settings) 4. Use negative balance protection brokers",
+    "Is hedging possible with this bot?": "Yes. Enable 'Hedge Mode' in Advanced Settings: Opens counter positions when drawdown exceeds 15%. Requires 50% extra margin.",
+    "Bot opens multiple unintended trades": "Check: 1. Multiple chart attachments 2. News filter disabled 3. Server latency >500ms 4. Margin calculation errors. Enable 'Single Instance' mode",
+    "Why delayed order executions?": "Causes: 1. High broker latency (>300ms) 2. Internet lag 3. CPU overload (>80% usage) 4. Weekend gap openings. Use VPS near broker servers",
+    "Error 134: Not Enough Money": "Despite sufficient balance? Check: 1. Hidden swap charges 2. Margin calculation mode (Set to 'Exchange') 3. Lot size rounding (Use 0.01 increments)",
+    "How to recover from a disconnect?": "1. Bot auto-reconnects within 15m 2. Manual recovery: Check open trades, compare with journal.csv 3. Enable 'Trade Mirroring' backup",
+     "Best timeframes for scalping bots?": "M1-M15 for crypto, M15-H1 for forex. Avoid <M5 on high-spread brokers. Optimal pairs: EUR/USD, GBP/JPY during London/NY sessions",
+    "How to adapt to market volatility?": "Enable 'Adaptive Mode': 1. Auto-adjusts lot sizes 2. Switches to grid strategy during high volatility 3. Uses VIX index as reference",
+    "Backtesting best practices": "1. Use 10+ years data 2. Tick data only 3. Test 90% train + 10% out-of-sample 4. Check robustness at 99% modeling quality",
+    "How secure are my API keys?": "Keys are AES-256 encrypted, never stored. We use read-only access. Revoke immediately if compromised. Enable 2FA on broker account",
+    "Tax implications of bot trading?": "Varies by country. Track all trades via provided CSV reports. Consult tax professional. US: FIFO rules apply. EU: 30% tax-free allowance in some countries",
+    "Is bot trading legal in my country?": "Allowed in most regions except: Belgium, France (restricted). US allows MT4 bots but requires FIFO. Check local CFTC/NFA regulations",
+    "Why avoid brokers offering bonuses?": "Bonuses often come with withdrawal restrictions, increased trading volume requirements, and potential conflict of interest in execution",
+    "ECN vs Market Maker risks": "ECN: Lower conflict but higher commissions. Market Makers: Potential requotes but stable spreads. Verify with MT4 'Execution Type' report",
+    "Top 3 regulated brokers for US clients": "1. OANDA (CFTC/NFA) 2. Forex.com 3. Interactive Brokers. Minimum $50k for pattern day trading. FIFO rules apply",
+    "Psychology of bot trading": "Common pitfalls: 1. Over-optimization 2. Emotional override 3. Unrealistic expectations. Set weekly reviews, maximum 1 manual intervention/month",
+    "How to evaluate bot performance?": "Key metrics: 1. Sharpe Ratio (>1.5) 2. Max Drawdown (<25%) 3. Profit Factor (>1.8) 4. Recovery Factor (>3). Compare monthly reports",
+    "When to stop the bot?": "Immediately stop if: 1. 10%+ deviation from backtest 2. Major news events (NFP, CPI) 3. Broker issues detected 4. Unexpected margin changes",
+     "How do I verify if my broker is regulated properly?": "Check registration numbers on official regulatory websites like FCA (UK), ASIC (Australia), or CySEC (Cyprus). Cross-verify with broker's legal documents - regulated brokers must display license numbers prominently in footer sections.",
+
+  "What minimum account balance does the bot require?": "We recommend $500+ for proper risk management. For ECN accounts: Minimum $1000 due to commission structures. Micro accounts can start at $100 but limit lot sizes to 0.01.",
+
+  "Why does my bot freeze during high volatility events?": "This is intentional circuit-breaker protection. The bot pauses trading when volatility spikes above 15% (measured by ATR). Resume manually after market stabilizes or enable 'Aggressive Mode' in advanced settings.",
+
+  "How to convert MT4 strategy files to MT5 compatibility?": "Use the built-in MetaEditor converter: 1. Open .mq4 file 2. Click 'File > Convert to MQL5' 3. Adjust order execution logic (MT5 uses hedging prevention) 4. Test extensively in strategy tester.",
+
+  "Can I run multiple bots on single account?": "Yes, but enable 'Portfolio Mode' and set max concurrent trades to 5-7. Ensure combined margin usage stays below 60%. Conflict prevention requires 4GB+ RAM.",
+
+  "What's the difference between backtest and forward test results?": "Backtests use historical data (accuracy depends on data quality), while forward tests use real-time demo trading. Expect 20-30% variance between them due to spread fluctuations and execution speed.",
+
+  "How to interpret 'Slippage Protection Failed' alerts?": "Means actual entry price deviated >3 pips from requested price. Solutions: 1. Switch to ECN broker 2. Avoid news events 3. Set max slippage to 5 pips in bot settings.",
+
+  "Why am I getting requotes despite low latency?": "Broker-side issue. Requotes occur when broker can't honor requested price. Switch to STP/ECN accounts, enable 'Instant Execution' mode, or reduce trade size below broker's liquidity limits.",
+
+  "Best practices for broker account verification?": "1. Submit documents before trading 2. Keep proof of address <3 months old 3. Use matching payment method names 4. Complete POA forms for corporate accounts. Verification typically takes 1-3 business days.",
+
+  "How to calculate proper position sizing?": "Use formula: Lots = (Account Balance * Risk %) / (Stop Loss in Pips * Pip Value). Example: $10k account, 2% risk, 50 pip SL on EUR/USD: (10,000*0.02)/(50*$10) = 0.4 lots.",
+
+  "What's the maximum safe leverage ratio?": "For algorithmic trading: 1:30 for accounts >$10k, 1:50 for $5k-$10k, 1:100 for <$5k. Never exceed 1:200 regardless of broker offerings to prevent margin calls.",
+
+  "How often should I update the bot software?": "Check for updates bi-weekly. Critical updates pushed automatically. Always: 1. Backup settings 2. Test in demo 3. Review changelog for strategy modifications before updating live accounts.",
+
+  "Resolving conflict between broker timezone and bot settings": "1. Set bot to GMT+0 regardless of broker 2. Confirm server time via broker's website 3. Adjust trading sessions in bot using UTC offsets 4. Sync VPS clock to atomic time standard.",
+
+  "Why does my bot ignore take-profit levels?": "Common causes: 1. Broker partial fills 2. Hidden stop levels 3. Conflict with trailing stop. Check 'Journal' tab for 'Modify Order Rejected' errors. Whitelist bot in antivirus.",
+
+  "Handling swap-free Islamic accounts with the bot": "1. Enable 'Swap Free' mode 2. Disable rollover trades 3. Set max trade duration <3 days 4. Confirm broker doesn't charge hidden commissions. May reduce strategy profitability by 15-20%.",
+
+  "Optimal VPS configurations for 24/7 trading": "Requirements: 2+ CPU cores, 4GB RAM, SSD storage, <5ms ping to broker. Recommended providers: AWS London, Azure Frankfurt, or specialized Forex VPS with MT4 pre-installed.",
+
+  "Detecting broker spread manipulation": "Monitor spread logs: 1. Compare with public spread history 2. Check for widening during news 3. Verify against independent sources like Myfxbook. Acceptable variation: ±0.3 pips during normal hours.",
+
+  "Recovering from a margin call situation": "Immediate steps: 1. Stop bot 2. Close worst-performing trades 3. Deposit funds to restore 50% margin 4. Reduce lot size by 50% before restarting. Implement 'Margin Guardian' settings post-recovery.",
+
+  "Understanding different broker execution models": "1. Market Maker: Broker as counterparty 2. STP: Direct to liquidity 3. ECN: Interbank access. Bot performs best with STP/ECN. Verify via order execution reports.",
+
+  "How to migrate bot between brokers?": "Process: 1. Export settings 2. Adjust spread differentials 3. Test slippage parameters 4. Run parallel demo for 72 hours 5. Gradually transfer capital. Expect 10-15% performance variance.",
+
+  "Resolving 'DLL Call Failed' errors": "1. Enable DLL imports in MT4 2. Install latest C++ redistributable 3. Whitelist bot in firewall 4. For Windows 11: Run MT4 as admin + compatibility mode. Critical for signal routing.",
+
+  "Best currency pairs for grid strategies": "EUR/USD (high liquidity), USD/JPY (low spread), GBP/AUD (volatility). Avoid exotics like TRY pairs. Set grid spacing: 15-25 pips, max 10 levels. Use Martingale prevention.",
+
+  "Handling corporate actions and rollovers": "1. Disable trading during dividends 2. Set 'Avoid Rollover' mode to close before 5PM EST 3. Monitor economic calendar for splits/mergers. Most issues occur with stock CFDs.",
+
+  "Why does my bot open trades in wrong direction?": "Check: 1. Data feed quality 2. Timezone mismatches 3. Corrupted strategy file 4. Backtesting curve-fitting. Refresh historical data and run diagnostics report.",
+
+  "Setting up multi-currency portfolio hedging": "1. Activate 'Cross Pair Protection' 2. Set correlation threshold to 0.85 3. Limit exposure per currency bloc (EUR, USD, etc.) to 25% 4. Use volatility index as hedge trigger.",
+
+  "Tax reporting features in the bot": "Generates FIFO-compliant reports including: 1. Realized P/L 2. Swap fees 3. Commission logs 4. Trade duration. Exports to TurboTax/QuickBooks formats. Consult tax professional for interpretations.",
+
+  "Dealing with broker insolvency risks": "1. Use segregated accounts 2. Verify compensation schemes (e.g., FSCS £85k) 3. Diversify across 2-3 regulated brokers 4. Withdraw profits monthly. Check broker's financial reports quarterly.",
+
+  "Optimizing parameters for gold trading": "Adjust: 1. Spread buffer to 0.50 2. Lot multiplier 0.75x 3. Volatility filter 20% 4. Session times (Asian/London overlap). XAU requires wider stops (80-120 pips).",
+
+  "Handling weekend gaps in crypto markets": "1. Enable 'Friday Close' mode 2. Set max exposure to 5% 3. Use stop-limit orders 4. Monitor BTC dominance index. Weekend spreads can widen 300%+ - avoid holding positions.",
+
+  "Why does my bot avoid trading during news?": "Built-in News Filter blocks: 1. High-impact events 2. Central bank speeches 3. Earnings releases. Adjust sensitivity in settings or disable for scalping strategies (not recommended).",
+
+  "Verifying broker's liquidity providers": "Request Tier 1 bank references from broker. Check for PrimeXM, Gold-i, or LMAX connections. Top LPs: CitiBank, Deutsche Bank, UBS. Minimum $100M daily volume.",
+
+  "Resolving chart alignment issues in MT4": "1. Right-click > Refresh 2. Check Dukascopy/JForex data feeds 3. Adjust GMT offset 4. Reinstall terminal. Critical for time-based strategies.",
+
+  "Safe overrides during system failures": "Approved manual interventions: 1. Close all trades 2. Disable auto-trading 3. Reset account balance. Never: 1. Modify open trades 2. Change strategy mid-session 3. Disable SL.",
+
+  "Understanding swap long/short rates": "Calculated as: (Interest Rate Differential) ± Broker Markup. Check swap calculator in bot settings. Positive swaps favor carry trades (AUD/JPY, NZD/JPY). Reset Wednesdays 5PM EST.",
+
+  "Best MACD settings for trend following": "Default: 12,26,9. For trending markets: 24,52,18. Pair with 200 EMA filter. Avoid using under 1H timeframe. Backtest with Walk Forward Analysis.",
+
+  "Handling partial order fills in scalping": "Solutions: 1. Use market execution 2. Set acceptable slippage to 3 pips 3. Reduce lot size 4. Avoid JPY pairs during Tokyo fix. Partial fills require adjusted risk management.",
+
+  "Detecting and preventing curve-fitting": "Signs: 1. Perfect backtests 2. Fails walk-forward 3. Over-optimized parameters. Solutions: Use 90/10 data splits, limit parameter combinations, and prioritize simple strategies.",
+
+  "Optimal RSI settings for reversal signals": "Standard: 14 period. For FX: 9-11 periods. Overbought/Oversold thresholds: 70/30 for trending markets, 80/20 for ranging. Confirm with volume spikes.",
+
+  "Resolving broker withdrawal delays": "1. Verify documents in advance 2. Use same payment method 3. Avoid bonus funds 4. Contact compliance officer. Regulated brokers must process within 3-5 days. Report delays to FCA/ASIC.",
+
+  "Setting up Telegram/Email alerts": "1. Enable SMTP/API in settings 2. Whitelist bot IP 3. Test notifications 4. Customize triggers (Margin >75%, DD >20%, etc.). Encrypt sensitive data in alerts.",
+
+  "Understanding correlation hedging strategies": "Pair EUR/USD with USD/CHF (negative correlation). Ratio: 1:0.8. Close positions when correlation coefficient breaks -0.75. Requires 50% additional margin.",
+
+  "Handling failed API connections": "1. Regenerate keys 2. Check IP whitelisting 3. Verify read-only permissions 4. Test cURL commands. Error codes: 401=invalid key, 403=permissions, 429=rate limit.",
+
+  "Best stochastic settings for range trading": "14,3,3 standard. For tight ranges: 7,3,1. Overlap with Bollinger Bands (20,2). Exit when bands widen + stochastic crosses 80/20.",
+
+  "Managing overnight/weekend risks": "1. Reduce exposure by 50% 2. Set breakeven stops 3. Hedge with opposing CFDs 4. Monitor gap risks. Highest risk currencies: TRY, ZAR, MXN.",
+
+  "Resolving conflicting indicator signals": "Create priority hierarchy: 1. Volume > Momentum > Trend. Set conflict resolution rules in 'Signal Manager'. Disable contradictory indicators.",
+
+  "Backup and restore bot configurations": "1. Export .set files 2. Cloud sync to Google Drive 3. Create versioned backups 4. Test restore process. Critical before updates or VPS migration.",
+
+  "Understanding broker's conflict of interest": "Signs: 1. Profit from losses 2. Requote patterns 3. Withdrawal hurdles. Regulated ECN brokers earn via commissions only. Report suspicious activity to regulators.",
+
+  "Optimizing for low-latency execution": "1. Use colocated VPS 2. Enable FIX API 3. Reduce order size below 10 lots 4. Disable GUI. Target <50ms execution. Test with built-in latency meter.",
+
+  "Handling expired strategy files": "Renew licenses before expiration. For temporary access: 1. Reset system clock 2. Use offline mode 3. Contact support. Expired bots may close positions unexpectedly - always renew promptly.",
+
+  "Detecting fake broker reviews": "Red flags: 1. Excessive positivity 2. New accounts 3. Cookie-cutter language. Verify with independent sites: ForexPeaceArmy, Trustpilot, and regulatory complaint databases.",
+
+  "Best practices for broker diversification": "Allocate: 50% Tier 1 broker, 30% Tier 2, 20% Crypto. Ensure different liquidity pools. Use cross-broker hedging strategies. Rebalance quarterly.",
+  "How do I handle broker server disconnections during live trading?": "Enable 'Reconnect Mode' in settings (max 3 retries). If offline >5min: 1. Close open trades manually 2. Compare with trade journal 3. Restart bot with 'Recovery Sync'. Always use a VPS with 99.9% uptime SLA.",
+
+  "Why does my bot show inconsistent performance across GBP/USD and EUR/USD?": "Currency-specific adjustments needed: 1. Increase GBP volatility buffer to 20% 2. Set EUR/USD spread cap to 1.2 pips 3. Adjust session timers for London vs NY overlaps. Backtest pairs independently.",
+
+  "How to audit broker trade execution quality?": "1. Use MT4's 'View > Journal' for timestamps 2. Calculate slippage: (Actual Fill Price - Requested Price) 3. Check for requotes (>2% is problematic) 4. Compare with independent liquidity monitors like Integral FX.",
+
+  "Resolving 'Price Out of Date' errors during fast markets": "1. Switch to tick data feed 2. Reduce order size below 5 lots 3. Enable 'Fast Execution' protocol 4. Set acceptable latency to 100ms. Avoid trading during NFP or CPI releases.",
+
+  "Best practices for broker password security with EAs": "1. Use API keys instead of MT4 credentials 2. Enable IP whitelisting 3. Rotate keys every 30 days 4. Never store passwords in .set files. Use AES-256 encryption for login details.",
+
+  "How to optimize latency for Asian session trading?": "1. Use Tokyo-based VPS (Linode/AWS ap-northeast) 2. Set server ping <15ms 3. Preload economic calendar for JPY/CNY events 4. Adjust strategy to favor AUD/JPY during Sydney open.",
+
+  "Why does the bot avoid trading during rollover times?": "Built-in swap avoidance: Blocks trades 1hr before/after 5PM EST. Disable in settings for carry strategies, but expect swap fees ±3x normal rates. Monitor triple swap Wednesdays.",
+
+  "Handling corporate tax reporting for bot profits in Germany?": "German tax laws require: 1. Separate ELSTER-compliant reports 2. 25% capital gains tax 3. FIFO accounting 4. Proof of non-commercial trading status. Use built-in 'BaFin Tax Export' feature.",
+
+  "How to detect and prevent broker stop-hunting?": "Signs: 1. Consistent SL triggers followed by reversals 2. Abnormal liquidity gaps. Solutions: 1. Set SL ±5% from common levels 2. Use hidden stop-losses 3. Trade during high-liquidity sessions.",
+
+  "Resolving floating P/L calculation discrepancies": "1. Sync broker’s swap/commission rates 2. Adjust for weekend rollovers 3. Verify currency conversion rates 4. Enable 'Real-Time Equity' mode. Differences >2% indicate data feed issues.",
+
+  "Optimal settings for scalping NAS100 with the bot": "1. 15-sec timeframe 2. 0.5 pip offset 3. 1:1 risk-reward 4. Trade during NY (09:30-16:00 EST) 5. Max 0.1 lots per $1k equity. Requires ECN account with raw spreads.",
+
+  "How to handle SEC restrictions on US-listed securities?": "1. Avoid CFD trading for US stocks 2. Enable 'RegSHO Compliance' mode 3. Restrict leverage to 1:5 for equities 4. Use offshore brokers for non-compliant strategies (not recommended).",
+
+  "Why does the bot reject trades on crypto weekends?": "Crypto markets (BTC, ETH) have 24/7 trading but weekend spreads >5%. Bot blocks trades when spread exceeds 1.5% of asset price. Override with 'Force Execution' in emergencies.",
+
+  "Best VPS configurations for arbitrage strategies": "1. Colocation in NY4/LD4 datacenters 2. 10 Gbps network 3. Dedicated CPU cores 4. Kernel-level latency optimization (<0.5ms jitter). Costs: $300+/month for institutional setups.",
+
+  "How to backtest with accurate historical spreads?": "1. Use Tick Data Suite MT4 plugin 2. Import broker-specific spread history 3. Enable 'Variable Spread' mode 4. Add 0.2 pip buffer for reality check. Free data sources: Dukascopy, TrueFX.",
+
+  "Resolving 'Order Size Too Large' errors": "Broker-specific lot limits: 1. Split orders into <100 lots 2. Verify margin availability 3. Check symbol specifications (.inf file) 4. Use 'Stealth Execution' for partial fills.",
+
+  "How to verify broker’s No Dealing Desk (NDD) claims?": "1. Request STP/ECN reports 2. Check for FIFO compliance 3. Test latency consistency (<200ms) 4. Verify with third-party tools like FX Blue. True NDDs never requote.",
+
+  "Handling dividend adjustments on stock CFDs": "1. Enable 'Corporate Action Filter' 2. Avoid holding positions 1 day pre-ex-date 3. Adjust strategy for dividend yield >2% 4. Monitor broker’s adjustment policies (cash vs position size).",
+
+  "Best MACD settings for gold (XAU/USD) trading": "Customize: Periods 18/44/9, applied to median price. Pair with 50-period EMA filter. Avoid trading during COMEX roll periods (first Wednesdays).",
+
+  "Why does my bot freeze when internet drops?": "Missing 'Offline Mode' configuration. Enable: 1. Local cache for 5m 2. Emergency SL orders 3. SMS alerts. Critical for mobile users - always use backup VPS.",
+
+  "How to comply with EU’s MiFID II algo rules?": "1. Register strategy ID with broker 2. Store 7+ years of trade logs 3. Limit leverage to 1:30 for retail 4. Submit quarterly liquidity reports. Non-compliance fines reach €5M+.",
+
+  "Resolving timezone conflicts in economic calendar integration": "1. Sync bot to UTC+0 2. Use Forex Factory calendar API 3. Adjust event filters for local broker time 4. Test NFP releases across timezones.",
+
+  "How to handle margin calls on USD/ZAR pairs?": "Emerging market protocol: 1. 50% higher margin buffer 2. Avoid during SA political events 3. Set max lot size 0.01 per $500 4. Use volatility stops (Chandelier Exit).",
+
+  "Best practices for broker withdrawal methods": "1. Use crypto (USDT) for speed 2. Match deposit/withdrawal currencies 3. Verify AML limits ($10k+/day triggers reports) 4. Avoid credit card chargebacks (causes account freeze).",
+
+  "Why does my bot ignore Fibonacci levels?": "Ensure: 1. Historical data includes swing points 2. Fib tool applied to correct timeframe 3. Confirmation with RSI divergence 4. Minimum 0.5% price movement for activation.",
+
+  "Handling negative swap rates on long-term positions": "1. Monitor swap calculator daily 2. Hedge with inverse ETF CFDs 3. Close positions pre-Wednesday 4. Negotiate swap-free accounts (requires 20% higher volume).",
+
+  "How to detect latency arbitrage by brokers?": "Signs: 1. Consistent 100ms+ delays on profitable trades 2. Abnormal 'slippage' patterns. Solutions: Use FIX API, legal action, switch to Tier 1 brokers.",
+
+  "Optimizing for non-farm payroll (NFP) events": "1. Enable 'News Spike' strategy 2. Set 15-pip SL buffer 3. Trade only first 90 seconds post-release 4. Use pending orders with 3-pip tolerance. Requires 1:50 leverage.",
+
+  "Resolving conflicts between multiple indicator signals": "Create priority hierarchy: 1. Volume > Trend > Momentum. Set conflict rules in 'Signal Manager' (e.g., only trade when 2/3 indicators agree). Backtest hierarchy monthly.",
+
+  "How to handle broker’s minimum duration fees?": "Common in Islamic accounts: 1. Set min trade duration to 1hr 2. Avoid scalping (<15m trades) 3. Negotiate fee waivers for high volumes 4. Factor fees into risk calculations (add 0.3% cost).",
+
+  "Best Bollinger Band settings for EUR/CHF": "20-period with 3.0 deviations on Close price. Combine with 14-period ADX (>25 strength). Trade only during London session (07:00-16:00 GMT).",
+
+  "How to report suspected broker fraud?": "1. Gather trade logs 2. Contact regulatory body (FCA, CySEC) 3. File FinCEN report (US) 4. Use blockchain analysis for crypto brokers. Retain all communication records.",
+
+  "Resolving ‘Invalid S/L or T/P’ errors on gold trades": "Brokers require: 1. SL > spread ×2 (e.g., 50 pips for XAU) 2. Round numbers (no 1250.15) 3. Avoid trading during rollover. Adjust strategy to use %-based stops.",
+
+  "How to backtest during flash crash scenarios?": "1. Import 2015 CHF/2010 Flash Crash data 2. Set liquidity reduction to 70% 3. Test margin call triggers 4. Enable 'Black Swan' mode (200% SL buffer). Use Monte Carlo simulations.",
+
+  "Best practices for broker diversification": "Allocate: 40% ECN, 30% STP, 30% Market Maker. Use different liquidity pools (LMAX for FX, CME for gold). Rebalance quarterly based on execution reports.",
+
+  "Handling duplicate trades across multiple charts": "1. Enable 'Singleton' mode 2. Use magic number filters 3. Check for overlapping strategies 4. Limit EA instances to 1 per symbol. Caused by multiple timeframe analysis conflicts.",
+
+  "How to verify VPS proximity to broker servers?": "1. Use traceroute command 2. Ping test during peak hours 3. Check datacenter peering agreements 4. Demand SLA guarantees. Optimal ping: <5ms for scalping, <30ms for swing.",
+
+  "Resolving ‘Trade Context Busy’ errors in MT4": "1. Reduce EA frequency (>5sec) 2. Disable visual backtesting 3. Upgrade to MT5 4. Use mutex handles in code. Critical for grid/martingale strategies.",
+
+  "Best USD/JPY settings during Tokyo session": "1. 15m timeframe 2. 5-pip trailing stop 3. Trade 00:00-06:00 GMT 4. Avoid BoJ interventions (monitor news). Correlate with Nikkei 225 index.",
+
+  "How to handle Brexit-related GBP volatility": "1. Enable 'Geopolitical Shield' 2. Avoid cable trades during EU summits 3. Use 1.5x wider stops 4. Hedge with EUR/GBP positions. Check UK FCA Brexit compliance updates.",
+
+  "Detecting fake liquidity in broker pools": "Signs: 1. No depth of market (DOM) 2. Constant requotes 3. 100% win rates on demo. Verify via: 1. Bridge providers 2. LPs disclosed 3. Audit reports.",
+
+  "Resolving tax calculation errors for EU residents": "1. Set VAT rate in bot (20% standard) 2. Separate CFDs vs spot taxes 3. Apply €1,000 tax-free allowance 4. Use harmonized FIFO rules. Consult EU’s MOSS scheme.",
+
+  "How to optimize for low-frequency trading (LFT)?": "1. Set 4H+ timeframes 2. Use 1:3 risk-reward 3. Limit to 2 trades/day 4. Combine with fundamental signals. Requires patience but higher win rates (65%+ achievable).",
+
+  "Handling broker’s ‘Off Quotes’ errors during news": "1. Switch to market execution 2. Accept 5-pip slippage 3. Avoid pre-news entries 4. Use brokers with guaranteed stop-losses (GSLs). Expect 300% spread widening.",
+
+  "Best practices for trading JPY pairs post-BoJ meetings": "1. Freeze trading 1hr pre/post-announcement 2. Set 25-pip volatility filters 3. Monitor JGB yield curves 4. Prepare for sudden interventions (historical avg ±150 pips).",
+
+  "How to handle margin calls on leveraged crypto positions?": "1. Auto-liquidation at 80% margin 2. Use stablecoin collateral 3. Set 50% lower leverage than max 4. Avoid weekends (no liquidity). BTC requires 5x higher margin than FX.",
+
+  "Resolving time drift issues in backtesting": "1. Use GMT-adjusted data 2. Enable daylight saving rules 3. Sync strategy tester clock 4. Avoid data from mixed brokers. Critical for seasonal strategies.",
+
+  "Best stochastic settings for Asian session scalping": "5,3,3 on 5m charts. Overbought/oversold at 80/20. Combine with 10-period EMA. Focus on AUD/USD and NZD/JPY during Sydney open.",
+
+  "How to handle conflicting signals from multiple EAs?": "1. Set priority tiers 2. Use centralized risk management 3. Allocate separate capital pools 4. Disable correlated strategies. Monitor using 'EA Conflict Matrix' plugin.",
+
+  "Resolving ‘Chart Data Mismatch’ errors": "1. Reload historical data 2. Check symbol suffix (e.g., .pro, .m) 3. Verify DST settings 4. Reinstall data feed. Critical for calendar-based strategies.",
+
+  "Best practices for trading during Fed meetings": "1. Freeze trading 15min pre/post 2. Use 1% risk limit 3. Prepare for USD 100-pip swings 4. Hedge with gold positions. Track dot plot changes via FedWatch Tool.",
+
+  "How to handle broker’s ‘Free Margin’ miscalculations?": "1. Verify leverage changes 2. Check hidden swap/commission reserves 3. Disable bonus calculations 4. Use standalone margin calculator. Report discrepancies to compliance.",
+
+  "Resolving ‘Maximum Order Count Reached’ errors": "Broker limits (often 200-500 open orders): 1. Use OCO (One-Cancels-Other) orders 2. Clean order history weekly 3. Optimize grid spacing 4. Switch to MT5 (unlimited orders).",
+
+  "Best settings for trading during Tokyo-London overlap": "1. 02:00-04:00 GMT 2. Focus on EUR/JPY and GBP/AUD 3. Use 15m charts 4. Set 10-pip trailing stops. Highest volatility period for Asian-European pairs.",
+
+  "How to handle GDPR requests for trade data deletion?": "1. Anonymize logs 2. Retain tax records (7 years) 3. Use encrypted storage 4. Provide CSV exports upon request. Consult EU Article 17 compliance officers.",
+
+  "Resolving ‘Invalid Ticket’ errors during order modification": "1. Refresh account 2. Verify order exists 3. Check for partial fills 4. Use unique magic numbers. Caused by broker-server sync issues.",
+
+  "Best practices for trading during Ramadan volatility": "1. Adjust for MENA session gaps 2. Avoid USD/SAR pairs pre-Iftar 3. Use 50% lower leverage 4. Monitor oil price correlations. Expect 30% reduced liquidity.",
+
+  "How to handle broker’s ‘Inactivity Fees’ with bots?": "1. Schedule monthly dummy trades 2. Negotiate fee waivers 3. Use brokers without fees (e.g., IC Markets) 4. Factor fees into strategy (add 0.1% monthly cost).",
+
+  "Resolving ‘Expert Disabled’ errors after updates": "1. Recompile .mq4 files 2. Check DLL dependencies 3. Renew licenses 4. Disable conflicting indicators. Always test updates in demo first.",
+
+  "Best settings for trading during US election volatility": "1. Enable ‘Political Risk’ mode (50% SL reduction) 2. Use option hedges 3. Avoid USD crosses 4. Prepare for 500+ pip swings. Historical avg volatility: 300% increase.",
+
+  "How to handle margin calls on weekend gaps?": "1. Maintain 100% margin Fridays 2. Use gap risk calculator 3. Set weekend exposure limit (5% equity) 4. Hedge with opposing CFD positions. Crypto requires 24/7 monitoring.",
+
+  "Resolving ‘Symbol Not Available’ errors": "1. Verify broker offers instrument 2. Check account type (ECN vs Standard) 3. Update symbol list 4. Use correct suffixes (e.g., #XAUUSD). Common with restricted regions.",
+
+  "Best practices for trading during Chinese New Year": "1. Avoid AUD/CNH pairs 2. Reduce Asian session exposure 3. Expect 50% lower liquidity 4. Focus on EUR/CAD instead. Reactivate full trading post-holiday.",
+
+  "How to handle broker’s ‘Minimum Activity’ requirements?": "1. Schedule monthly trades 2. Use micro lots (0.01) 3. Negotiate terms pre-deposit 4. Choose brokers without activity rules. Common in EU-regulated accounts.",
+
+  "Resolving ‘Invalid Function Parameters’ in strategy tester": "1. Reset inputs to default 2. Check for NaN values 3. Update MT4 build 4. Avoid extreme values (e.g., 1000% risk). Backtest using step optimization.",
+
+  "Best settings for trading during OPEC announcements": "1. Freeze oil-linked pairs (USD/CAD) 2. Use 30-pip SL buffers 3. Trade only first 15m post-announcement 4. Correlate with WTI futures. Expect 200% spread spikes.",
+    "How to resolve 'Slippage Exceeds Broker Limits' errors?": "1. Reduce order size by 50% 2. Switch to market execution 3. Set max slippage to 10 pips during news 4. Use brokers with guaranteed liquidity pools. Slippage >20 pips indicates broker manipulation.",
+
+  "Best practices for trading USD/TRY during political crises": "1. 500-pip stop loss minimum 2. Avoid positions >4hrs 3. Hedge with EUR/CHF 4. Monitor Turkish central bank interventions. Expect 50% spread widening during announcements.",
+
+  "Why does my bot reject trades on US oil inventories day?": "Built-in EIA filter blocks WTI/USOIL trading 1hr pre/post release. Override with 'Energy Overdrive' mode (requires 200% margin buffer). Historical volatility exceeds 800 pips.",
+
+  "Resolving 'Invalid Spread' errors on exotic pairs": "1. Set spread tolerance to 300% 2. Disable spread checks for ZAR/TRY 3. Use swap-free accounts 4. Verify broker's exotics liquidity (>$10M daily volume).",
+
+  "How to handle MiFID II's 50:1 leverage restrictions?": "1. Classify as professional trader (€500k+ portfolio) 2. Use offshore subsidiaries 3. Implement leverage stacking via multiple brokers 4. Accept reduced profitability (25-40% drop).",
+
+  "Best VPS settings for latency-sensitive arbitrage": "1. Kernel bypass networking 2. FPGA-accelerated order routing 3. <1μs timestamp synchronization 4. Direct market access (DMA) connections. Costs exceed $2k/month.",
+
+  "Why does my bot avoid trading GBP/NZD overnight?": "Triple swap charges apply (GBP+NZ+USD). Bot blocks trades with negative swap >$5/lot. Adjust in 'Carry Trade Settings' or fund account with NZD.",
+
+  "Handling SEC restrictions on crypto-FX correlation strategies": "1. Disable BTC/USD pair 2. Use CFD proxies (MSTR for BTC) 3. Limit crypto exposure to 10% 4. Verify 24hr trade reporting compliance.",
+
+  "Resolving 'Broker Timeout' during FOMC meetings": "1. Pre-submit orders 2. Use FIX API 3. Reduce order complexity 4. Accept 90% fill rates. Latency spikes to 2000ms+ during high-impact events.",
+
+  "Best settings for trading Silver (XAG/USD) vs Gold ratio": "1. Ratio threshold: 75 (XAU/XAG) 2. 1:3 lot correlation 3. Trade during COMEX/LBMA overlaps 4. Use physical delivery brokers for accurate pricing.",
+
+  "How to audit broker's liquidity depth?": "1. Request LPs' Tier 1 bank references 2. Test 100-lot instant execution 3. Monitor fill speed consistency 4. Use FORTRESS API for real-time liquidity mapping.",
+
+  "Handling 'Maximum Deviation' errors on EA signals": "1. Increase deviation to 30 pips 2. Disable price validation 3. Use VPS colocated with signal provider 4. Verify server timestamps (NTP sync).",
+
+  "Why does my bot underperform during Q4 fiscal year-end?": "Institutional liquidity drops 40%: 1. Reduce lot sizes 2. Focus on JPY safe-haven flows 3. Avoid corporate FX hedging periods 4. Enable 'Year-End Mode' (wider stops).",
+
+  "Resolving swap calculation disputes with brokers": "1. Compare with SWFX swap rates 2. Audit broker's 3-day rollover math 3. Use Islamic accounts as control 4. File FINRA arbitration if >5% discrepancy.",
+
+  "Best settings for trading during Bitcoin halving events": "1. Correlate BTC/USD with USD/JPY 2. 300% volatility buffer 3. Use Coinbase Pro feed integration 4. Set 24hr expiry limits. Historical 1500+ pip swings observed.",
+
+  "How to handle CFTC's FIFO rule conflicts with hedging": "1. Use separate accounts 2. Employ options strategies 3. Trade cross pairs (EUR/GBP vs EUR/USD) 4. Lobby for professional trader exemption.",
+
+  "Resolving 'Invalid Price for Execution' on metals": "1. Allow 0.50 pricing decimals 2. Disable fractional pips 3. Use XAUUSDm instead of XAUUSD 4. Verify tick size compatibility (0.01 vs 0.1).",
+
+  "Best practices for trading CAD during BOC policy shifts": "1. Monitor OIS swaps 2. Set 50-pip oil correlation buffer 3. Use USD/CAD & CAD/JPY pairs 4. Freeze trading during Macklem speeches.",
+
+  "How to handle negative oil futures roll yields": "1. Shift to spot CFDs 2. Use inverse ETF hedging 3. Time rolls pre-Globex settlement 4. Factor contango into position sizing.",
+
+  "Resolving 'Expert Advisor Not Trading' on Sundays": "1. Enable 'Weekend Gapping Protection' 2. Sync VPS clock to GMT+0 3. Disable holiday calendars 4. Verify broker's server availability (not all support Sun trading).",
+
+  "Best settings for RUB pairs during OFAC sanctions": "1. Use offshore brokers 2. Swap to RUB/CNH pairs 3. Triple margin requirements 4. Accept 5%+ commissions. High risk - recommend avoiding.",
+
+  "How to audit broker's NDD claims using MT4 logs": "1. Check 'Dealer' field in journal 2. Analyze slippage distribution 3. Compare fill prices across 5 brokers 4. Detect 0.01s requote patterns. True NDDs show <2% requotes.",
+
+  "Handling 'Order Expired' errors on pending positions": "1. Extend expiration to GTC (Good-Til-Canceled) 2. Avoid Friday pending orders 3. Use synthetic pending via EA code 4. Set refresh intervals <15s.",
+
+  "Why my bot loses money during ECB press conferences?": "Built-in translator lags on non-English speeches: 1. Switch to text API feeds 2. Extend news freeze to 45min 3. Correlate with Bund futures 4. Learn basic ECB policy German terms.",
+
+  "Resolving 'Chart Refresh Rate' conflicts in scalping": "1. Set chart updates to 'Every Tick' 2. Disable unnecessary indicators 3. Use 4K monitors (lower GPU lag) 4. MT4 build 1400+ required for multithreading.",
+
+  "Best practices for trading ZAR/JPY during load-shedding": "1. Use SA-based VPS 2. Schedule trades around Eskom outages 3. 1000-pip stops 4. Hedge with USD/ZAR futures. Expect 80% uptime.",
+
+  "How to handle CME Globex maintenance breaks": "1. Sync EA to CME holiday calendar 2. Close positions pre-17:00 CT Fridays 3. Use spot FX alternatives 4. Set error handling for 'Market Closed' alerts.",
+
+  "Resolving 'Insufficient Margin for Hedge' errors": "1. Disable FIFO compliance 2. Use netting accounts 3. Allocate 30% margin for counterpositions 4. Switch to brokers allowing lock-free trading.",
+
+  "Best settings for trading GBP during Scottish referendum risks": "1. 500-pip volatility filter 2. Hedge with FTSE shorts 3. Use option-based stops 4. Monitor YouGov polls. Historical 20,000 pip annual swings.",
+
+  "How to handle T+2 settlement conflicts in FX-CFD strategies": "1. Align corporate actions calendar 2. Use spot instead of futures 3. Factor dividend risks 4. Verify broker's corporate action policies (cash vs adjustment).",
+
+  "Resolving 'Invalid Chart ID' when switching timeframes": "1. Reinstall MT4 2. Disable multi-instance managers 3. Avoid custom templates 4. Use ChartID() function in EA code. Caused by Windows handle leaks.",
+
+  "Best practices for trading during Russian market opens": "1. Focus on EUR/RUB 2. Use 3am GMT entry 3. Set 200-pip trailing stops 4. Verify broker's MOEX liquidity. 70% of RUB volume occurs first 2hrs.",
+
+  "How to handle BaFin's algo trading reporting requirements": "1. Submit XML logs monthly 2. Store 10yr data 3. Include strategy fingerprints 4. Use SHA-256 encrypted archives. Non-compliance fines up to €5m.",
+
+  "Resolving 'Tick Data Gap' errors in backtesting": "1. Use Dukascopy tick downloads 2. Enable 'Fill Gaps with OHLC' 3. Limit testing to 2015+ (NFA data rules) 4. Accept <5% data loss. Gaps >1hr invalidate results.",
+
+  "Best settings for trading during Swiss National Bank interventions": "1. 1000-pip stop loss 2. Disable EUR/CHF trading 3. Use volatility caps 4. Prepare for 30% account drawdown. SNB interventions are unpredictable.",
+
+  "How to handle ASIC's design/distribution obligations (DDO)": "1. Classify users by experience 2. Implement risk popups 3. Limit leverage for 'retail' tier 4. Submit target market determinations. Bypass with offshore entities.",
+
+  "Resolving 'Out of Memory' errors in multi-currency bots": "1. Upgrade to 64-bit MT4 2. Set EA RAM limit to 2GB 3. Disable backtesting charts 4. Use Lite DLL version. 32-bit MT4 caps at 2GB usage.",
+
+  "Best practices for trading during Japanese Golden Week": "1. Avoid JPY pairs 2. Focus on EUR/CAD 3. Reduce Asian session activity 4. Set 30% wider spreads. Liquidity drops 60% during holidays.",
+
+  "How to handle CFTC's 10:1 leverage cap for US retail traders": "1. Register as CTA 2. Use offshore brokers (non-advised) 3. Trade mini lots 4. Implement leverage multipliers via options. Non-compliant brokers risk $1m+/day fines.",
+
+  "Resolving 'Broker-Side Stop Hunting' via order flow analysis": "1. Cluster stop orders away from round numbers 2. Use iceberg orders 3. Analyze depth of market (DOM) 4. Switch to true ECNs with Tier 1 LPs.",
+
+  "Best settings for trading during Middle East conflicts": "1. Avoid USD/ILS, OIL 2. Hedge with gold 3. Use 500% margin buffers 4. Monitor Strait of Hormuz traffic. Geopolitical mode auto-enables during DEFCON <3.",
+
+  "How to handle MAS's algo trading compliance in Singapore": "1. Register with MAS-licensed brokers 2. Submit quarterly audit reports 3. Maintain 1:20 leverage cap 4. Store trades for 7 years. Penalties include S$1m fines.",
+
+  "Resolving 'Price Feed Freezes' during Fed rate decisions": "1. Use redundant data feeds (Bloomberg + Reuters) 2. Set manual price overrides 3. Deploy circuit breakers 4. Accept 15% execution failure rates. Critical for USD pairs.",
+
+  "Best practices for trading KRW during North Korean missile tests": "1. Use USD/KRW offshore pairs 2. Set 1000-pip stops 3. Monitor 38th parallel activity 4. Hedge with KOSPI puts. Execution delays up to 5min common.",
+
+  "How to handle FCA's 50% margin closeout rule": "1. Maintain 100% free margin 2. Use guaranteed stop losses 3. Avoid correlated assets 4. Set margin alerts at 60%. UK brokers must liquidate at 50% equity.",
+
+  "Resolving 'Virtual Dealer Plugin' interference": "1. Detect via inconsistent spreads 2. Use stealth lot sizes (0.13 vs 0.10) 3. Randomize entry times 4. Switch to true STP brokers. Common with offshore bucket shops.",
+
+  "Best settings for trading during Australian bushfire seasons": "1. Avoid AUD/NZD 2. Short ASX200 CFDs 3. Use 1.5x volatility buffers 4. Monitor RBA emergency meetings. AUD drops 5% per 1M hectares burned.",
+
+  "How to handle ESMA's product intervention measures": "1. Disable binary options 2. Limit CFD leverage to 1:30 3. Add risk warnings 4. Verify KYC tiers. Applies to all EU-based traders.",
+
+  "Resolving 'Broker Requote' patterns via machine learning": "1. Train LSTM model on requote history 2. Predict high-requote periods 3. Adjust trading schedules 4. Use reinforcement learning for optimal slippage settings.",
+
+  "Best practices for trading during Hong Kong protests": "1. Avoid HKD pairs 2. Short Hang Seng CFDs 3. Use offshore CNY (CNH) 4. Monitor USD/HKD peg breaks. Police activity correlates with 300-pip swings.",
+
+  "How to handle negative interest rate strategies": "1. Long JPY/CHF 2. Short EUR/SEK 3. Use swap-free accounts 4. Factor central bank deposit fees. EUR -0.5% rates cost $5/day per 1 lot.",
+
+  "Resolving 'Weekend Gap' losses via options hedging": "1. Buy Monday open straddles 2. Use CME Sunday futures 3. Set gap insurance stops 4. Allocate 2% capital to gap protection. Covers 95% of gap risks.",
+
+  "Best settings for trading during Indian demonetization events": "1. Avoid INR pairs 2. Use NDF markets 3. Hedge with gold/bitcoin 4. Expect 72hr liquidity freezes. RBI interventions unpredictable.",
+
+  "How to handle SEC's 13F reporting for large FX positions": "1. Aggregate across brokers 2. File quarterly via EDGAR 3. Obfuscate strategies (>$100M) 4. Use offshore vehicles. Threshold: $3.5B+ AUM.",
+
+  "Resolving 'Broker Exit Scam' red flags": "1. Withdraw profits weekly 2. Verify segregated accounts 3. Test small withdrawals 4. Monitor Trustpilot/FX forums. Exit signs: delayed KYC, new bonus offers.",
+
+  "Best practices for trading during COVID-style black swans": "1. Enable 'Pandemic Mode' (200% SL) 2. Short JPY crosses 3. Use VIX correlation hedges 4. Prepare for 50%+ drawdowns. 2020 saw 10,000 pip monthly swings.",
+
+  "How to handle FATCA reporting for US expat traders": "1. Use IRS Form 8938 2. Report foreign brokers 3. Pay PFIC taxes 4. Use compliant brokers (Interactive Brokers). Penalties reach $50k+.",
+
+  "Resolving 'Margin Call Recursions' in grid strategies": "1. Implement anti-martingale logic 2. Use Fibonacci lot scaling 3. Set max grid levels to 15 4. Enable negative balance protection. Grids risk infinite losses.",
+
+  "Best settings for trading during Libor transition phases": "1. Switch to SOFR/ESTR pairs 2. Adjust rate differentials 3. Update swap calculators 4. Avoid legacy EURIBOR products. Critical for GBP & JPY markets.",
+
+  "How to handle CFTC position limits for retail FX": "1. Split across brokers 2. Use mini/micro lots 3. Trade correlated pairs 4. Apply for hedge exemptions. Limits: 50M units EUR, 6.5M GBP.",
+
+  "Resolving 'Broker Insolvency' via investor compensation": "1. File with FSCS (UK) / SIPC (US) 2. Claim segregated funds 3. Provide trade history 4. Expect 90% recovery over 2yrs. Offshore brokers = 0% recovery.",
+
+  "Best practices for trading during space/meteor events": "1. Avoid satellite launch hours 2. Short defense stocks 3. Use asteroid impact insurance CFDs 4. Monitor NASA's Sentry List. Elon Musk tweets cause 5% BTC swings.",
+
+  "How to handle MAS 35% margin rules for SGD pairs": "1. Maintain 65% equity 2. Use Singapore-based brokers 3. Hedge with USDSGD futures 4. Apply for accredited investor status ($2M+ net worth).",
+
+  "Resolving 'Negative Rebate' conflicts with ECN brokers": "1. Negotiate volume-based rebates 2. Avoid JPY pairs during Tokyo fix 3. Use maker-taker strategies 4. Switch to raw spread accounts. Rebates can cost $5/lot.",
+
+  "Best settings for trading during nuclear plant incidents": "1. Short EUR/CHF 2. Long USD/JPY 3. Use 500% volatility buffers 4. Monitor radiation CFD indices. Fukushima caused 2000-pip JPY swings.",
+
+  "How to handle BoE's stress test requirements for GBP bots": "1. Simulate 20% rate hikes 2. Test 1987 Black Monday scenarios 3. Maintain 10% capital buffers 4. Submit reports via BOEONLINE. Non-compliance blocks UK access.",
+
+  "Resolving 'Flash Crash' losses via exchange compensation": "1. Document erroneous prices 2. File within 15min 3. Use CME Rule 588 4. Prove liquidity vanished. Success rate <5% but possible $1M+ recoveries.",
+
+  "Best practices for trading during SEC trading halts": "1. Switch to non-US instruments 2. Use volatility ETNs 3. Set circuit breaker alerts 4. Avoid meme stock CFDs. Halts can last 15min-2 days.",
+  "Why does gold often inversely correlate with USD strength?": "Gold is priced in USD – a stronger USD makes gold more expensive in other currencies, reducing demand. During USD weakness (e.g., Fed rate cuts), gold becomes cheaper globally, driving prices up. Monitor DXY index for real-time inverse correlation (R² ≈ -0.75).",
+
+  "Optimal timeframes for trading XAU/USD (gold)": "1. Swing trading: 4H charts (London/NY overlap) 2. Day trading: 15M-1H 3. Long-term: Weekly with 200-period EMA. Avoid Asian session (low volatility). Best volatility: 08:00-12:00 EST.",
+
+  "Why does gold spike during geopolitical crises?": "Gold is a safe-haven asset. During conflicts (e.g., Ukraine war), prices rose 15% in 3 weeks. Set 5% portfolio allocation to gold as hedge. Use VIX >30 as buy signal.",
+
+  "Best USD pairs to hedge gold exposure": "1. Short USD/CHF (Swiss Franc safe-haven) 2. Long AUD/USD (gold-producer currency) 3. Trade USD Index (DXY) futures. Hedge ratio: 0.25 lots gold = 1 lot USD/CHF.",
+
+  "Gold trading session overlaps with highest liquidity": "1. London-New York (08:00-12:00 EST) – 45% daily volume 2. COMEX open (08:20 EST) – physical settlement flows 3. LBMA gold fixes (10:30 & 15:00 GMT).",
+
+  "How to calculate gold pip value for risk management?": "1 standard lot (100 oz) = $0.10 per pip. Formula: Pip Value = (Lot Size × Tick Size) / Current Price. At $1,800 gold: (100 × 0.01) / 1800 = $0.56 per pip.",
+
+  "Resolving gold spread widening during news events": "1. Avoid NFP/CPI releases 2. Set max spread tolerance to $5 3. Use limit orders 4. Switch to ECN brokers (raw spreads 0.15-0.30 vs 1.50+ on standard).",
+
+  "Best technical indicators for gold trend reversals": "1. 200-period EMA + RSI divergence 2. Ichimoku cloud breaks 3. Volume spikes (>20% 30-day avg) 4. COT report commercial hedging. Confirmation requires 3/4 signals.",
+
+  "Why does USD strengthen during Fed rate hikes?": "Higher rates attract foreign capital to USD assets. Gold typically drops 1.5% per 25bps hike. Track CME FedWatch Tool – probabilities >70% signal trend entries.",
+
+  "Gold vs USD during hyperinflation scenarios": "Gold outperforms: 1970s inflation saw 2000% gold gain vs USD. Allocation formula: % in gold = (CPI YoY - 5%) × 10. At 9% CPI: 40% gold allocation.",
+
+  "Handling gold's high margin requirements": "1. 1:33 leverage max (COMEX rules) 2. $5,000 margin per lot 3. Use micro lots (0.01 = 1 oz) 4. Set 5% daily loss limit. Gold requires 3x USD-pair margins.",
+
+  "Best USD pairs to trade alongside gold movements": "1. AUD/USD (gold-currency proxy) 2. USD/ZAR (South African mining) 3. USD/CHF (safe-haven flows) 4. USD/CAD (oil-gold inverse). Correlations reset weekly – verify via heatmap.",
+
+  "Gold trading during COMEX/LBMA delivery periods": "1. Avoid First Notice Day (25th monthly) 2. Monitor open interest 3. Roll contracts pre-expiry 4. Expect 2-3% volatility spikes. Physical delivery requires 100oz minimum.",
+
+  "Why does gold underperform when real yields rise?": "Gold has 0 yield – rising real rates (TIPS) increase opportunity cost. Formula: Gold Price ≈ -3.5 × (10Y TIPS Yield). Track daily via FRED T10YIE.",
+
+  "Scalping gold during London Fix auctions": "1. Trade 10:30 & 15:00 GMT fixes 2. 5M charts 3. 3-5 pip targets 4. Use VWAP + Bollinger Bands. 70% of daily price discovery occurs during fixes.",
+
+  "Resolving gold's weekend gap risks": "1. Close Fridays pre-17:00 EST 2. Use CME Globex futures (23hr trading) 3. Set gap-fill orders (±1.5% from Friday close) 4. Allocate 5% capital to gap strategies.",
+
+  "Gold's reaction to USD liquidity injections (QE)": "Every $1T Fed balance sheet expansion ≈ 22% gold rise. Trade via regression channel: Buy when gold < 0.75× (BSHEET/3.5).",
+
+  "Best gold trading strategies during stagflation": "1. Buy gold/short USD 2. Pair with long TIPS 3. Use monthly call options 4. Allocate 25% portfolio. 1970s stagflation saw 300% gold returns.",
+
+  "Why gold struggles above $2,000/oz psychological levels?": "Mining hedges activate + ETF profit-taking. Breakout formula: Close >$2,050 + 3 consecutive weeks = bull market. Set sell walls at $1,995.",
+
+  "Gold trading during Indian wedding season demand": "Sept-Dec: India buys 25% global gold. Trade via USD/INR pairs + XAU/INR CFD. Seasonal average: 8-12% Q4 gold rallies.",
+
+  "Handling gold's false breakouts in thin markets": "1. Confirm with 2% volume surge 2. Wait for NYSE open 3. Use Heikin-Ashi candles 4. Set 1.5× ATR stops. 60% of Asian session breakouts fail.",
+
+  "Best USD pairs during gold bear markets": "1. Long USD/CHF 2. Short AUD/USD 3. Buy DXY futures 4. Hedge with gold miner ETFs (GDX). Correlation strength: r = -0.82 during gold declines.",
+
+  "Gold's relationship with Bitcoin as 'digital gold'": "2023 inverse correlation (r = -0.65). Hedge: 5% gold + 5% BTC. During crises, gold outperforms; during risk-on, BTC leads.",
+
+  "Resolving gold CFD vs physical price discrepancies": "1. Monitor LBMA vs COMEX spreads 2. Avoid rollover days 3. Use brokers with physical settlement 4. Arbitrage threshold: >0.8% difference.",
+
+  "Gold trading during central bank buying sprees": "Track IMF COFER reports. 2022 central banks bought 1,136 tonnes – buy signals when 50+ tonnes/month reported. Use USD/TRY as proxy (Turkey largest buyer).",
+
+  "Why gold miners underperform gold prices?": "Due to costs/geopolitical risks. Use GDX/GOLD ratio – ratios <0.015 signal buying. Hedge: Long gold + short Newmont Corp (NEM).",
+
+  "Best gold volatility indicators": "1. GVZ index (gold VIX) 2. 20-day ATR (>$35 = high volatility) 3. COMEX put/call ratios 4. COT report speculative positioning.",
+
+  "Gold trading during US debt ceiling crises": "Price jumps 10-15% during impasses. Buy when 10Y T-Bill yields spike >0.5% above average. 2011 debt crisis saw $300/oz gold surge.",
+
+  "Handling gold's non-yielding status in portfolios": "Optimize via: Portfolio Sharpe Ratio = (Return + 0.25×Gold Allocation - RiskFree)/Volatility. Ideal allocation: 5-15% depending on risk tolerance.",
+
+  "Gold's reaction to real interest rates formula": "Gold Price = 1900 × e^(-0.05 × RealRate). Example: Real rates at -2% → Gold = 1900 × e^(0.10) ≈ $2,100. Update weekly with TIPS data.",
+
+  "Best USD pairs during gold price rallies": "1. Short USD/CAD (Canada = gold exporter) 2. Long AUD/USD (Australia = #2 producer) 3. Buy EUR/USD (USD weakness proxy). AUD has 0.60 gold-beta.",
+
+  "Gold trading during Chinese New Year demand": "Shanghai Gold Exchange volumes jump 40% pre-holiday. Trade via XAU/CNH pairs. Historical average: 5-7% Jan-Feb rally.",
+
+  "Resolving gold's low-volume fakeouts": "1. Confirm with NYMEX tick data 2. Use 1.5% volume filters 3. Wait for 08:20 COMEX open 4. Set stop-losses below physical arbitrage levels ($1,750/oz support).",
+
+  "Gold seasonality patterns": "Strongest months: Sept (+2.3%), Jan (+1.9%). Weakest: June (-1.1%). Use futures spreads: Buy April vs Oct contracts for 80% historical win rate.",
+
+  "Best gold pairs for carry trades": "XAU/TRY (Turkey high rates) – earns 15% annualized interest but requires 25% volatility buffer. Risk-adjusted returns peak at 0.3 Sharpe ratio.",
+
+  "Gold trading during ETF liquidation events": "Monitor GLD outflows – >20 tonnes/week signals bearish sentiment. Short gold when GLD AUM < 900 tonnes. Correlates with USD/JPY tops.",
+
+  "Why gold underperforms when equities rally?": "Gold has -0.4 correlation to S&P 500. Hedge ratio: Short 0.4 lots SPX per 1 lot gold. During >5% SPX monthly gains, gold averages -3% returns.",
+
+  "Best gold technical breakout levels for 2024": "1. Bullish: $2,075 (2020 high) 2. Bearish: $1,680 (2022 low) 3. Measured moves: $1,890-$2,250 channel. Use parabolic SAR for confirmation.",
+
+  "Gold trading during mining supply disruptions": "Track top producers (China/Australia/Russia). 10% supply shock ≈ 8-12% price spike. Use VanEck Gold Miners ETF (GDX) as leading indicator.",
+
+  "Handling gold's sensitivity to real yields": "Gold Price = 1835 - (Real Yield × 300). Example: Real yield at 1.5% → Gold = 1835 - 450 = $1,385. Rebalance monthly with TIPS data.",
+
+  "Best USD pairs during gold market uncertainty": "1. Long USD/CHF (safe-haven vs safe-haven) 2. Short USD/ZAR (South African mining) 3. Buy USD/JPY (risk-off flows). CHF has 0.45 beta to gold prices."
+
+
+    
+  }
+}

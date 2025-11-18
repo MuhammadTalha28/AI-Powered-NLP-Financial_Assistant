@@ -1,0 +1,7 @@
+{
+    "model_name": "gpt2",
+    "dataset_path": "data/data.json",
+    "output_dir": "fine_tuned_gpt2",
+    "epochs": 3,
+    "batch_size": 4
+  }
